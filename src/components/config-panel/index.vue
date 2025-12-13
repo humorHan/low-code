@@ -1,97 +1,95 @@
 <template>
-  <div class="config-panel">
-    <h3>组件配置</h3>
-    <div v-if="!selectedComponent">请选择画布中的组件</div>
-    <div v-else>
-      <!-- 内容配置 -->
-      <div class="config-section">
-        <h4>内容配置</h4>
-        <component :is="contentComponent" v-model="componentProps" />
-      </div>
+  <div class="editor-right">
+    <h4>配置面板</h4>
+    <div v-if="activeComponentId" class="config-panel">
+      <!-- 当前选中的组件信息 -->
+      <div class="config-header">选中组件：{{ componentSchemas[activeComponentName].label }}</div>
+
       <!-- 样式配置 -->
       <div class="config-section">
         <h4>样式配置</h4>
-        <component :is="styleComponent" v-model="componentProps" />
+        <component
+          :is="componentSchemas[activeComponentName].style.component"
+          :schema="componentsData[activeComponentId].style"
+          @update:style="updateStyle"
+        />
+      </div>
+
+      <!-- 内容配置 -->
+      <div class="config-section">
+        <h4>内容配置</h4>
+        <component
+          :is="componentSchemas[activeComponentName].content.component"
+          :schema="componentsData[activeComponentId].content"
+          @update:content="updateContent"
+        />
       </div>
     </div>
+    <div v-else class="empty-config">请选中画布中的组件进行配置</div>
   </div>
 </template>
 
 <script setup>
-import { ref, watch, defineProps, defineAsyncComponent } from 'vue'
-import { componentSchema } from '@/config/componentSchema'
+import { useLowcodeStore } from '@/store/lowcode'
+import { computed } from 'vue'
 
-// 接收父组件参数
-const props = defineProps({
-  selectedComponentId: { type: String, default: '' },
-  getSelectedComponent: { type: Function, required: true },
-  updateComponentProps: { type: Function, required: true },
+// 引入Pinia状态
+const store = useLowcodeStore()
+
+// 计算属性
+const activeComponentId = computed(() => store.activeComponentId)
+const activeComponentName = computed(() => {
+  const item = store.gridLayout.find((i) => i.id === activeComponentId.value)
+  return item?.componentName
 })
+const componentSchemas = computed(() => store.componentSchemas)
+const componentsData = computed(() => store.componentsData)
 
-// 选中的组件信息
-const selectedComponent = ref(null)
-// 组件属性
-const componentProps = ref({})
-// 配置组件
-const contentComponent = ref(null)
-const styleComponent = ref(null)
+// 更新样式配置
+const updateStyle = (props) => {
+  store.updateComponentConfig(activeComponentId.value, 'style', props)
+}
 
-// 监听选中组件变化
-watch(
-  () => props.selectedComponentId,
-  async (id) => {
-    if (!id) {
-      selectedComponent.value = null
-      return
-    }
-    // 获取选中组件信息
-    selectedComponent.value = props.getSelectedComponent(id)
-    if (!selectedComponent.value) return
-
-    // 初始化属性
-    componentProps.value = { ...selectedComponent.value.props }
-
-    // 加载配置组件
-    const { type } = selectedComponent.value
-    contentComponent.value = defineAsyncComponent(componentSchema[type].content)
-    styleComponent.value = defineAsyncComponent(componentSchema[type].style)
-  },
-  { immediate: true },
-)
-
-// 监听属性变化，同步到画布
-watch(
-  componentProps,
-  (newProps) => {
-    if (selectedComponent.value) {
-      props.updateComponentProps(selectedComponent.value.i, newProps)
-    }
-  },
-  { deep: true },
-)
+// 更新内容配置
+const updateContent = (props) => {
+  store.updateComponentConfig(activeComponentId.value, 'content', props)
+}
 </script>
 
 <style scoped>
-.config-panel {
-  width: 300px;
-  padding: 10px;
+.editor-right {
+  width: 260px;
   background: #f5f5f5;
-  border-left: 1px solid #e5e5e5;
-  height: 100vh;
-  overflow-y: auto;
+  padding: 10px;
+
+  > h4 {
+    margin-top: 10px;
+  }
 }
-.config-section {
+
+.config-panel {
+  margin-top: 10px;
+}
+
+.config-header {
+  padding: 8px;
   background: #fff;
-  padding: 12px;
   border-radius: 4px;
   margin-bottom: 10px;
-  border: 1px solid #e5e5e5;
+  font-weight: bold;
 }
-.config-section h4 {
-  margin: 0 0 8px 0;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #f0f0f0;
-  font-size: 14px;
-  color: #666;
+
+.config-section {
+  background: #fff;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.empty-config {
+  margin-top: 10px;
+  padding: 20px;
+  text-align: center;
+  color: #999;
 }
 </style>
