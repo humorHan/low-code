@@ -1,14 +1,14 @@
 <template>
-  <button class="custom-button" :style="schema.style">
-    {{ schema.content.text }}
+  <button class="custom-button" :style="props.schema.style">
+    {{ props.schema.content.text }}
   </button>
 </template>
 
-<script setup>
+<script lang="ts" setup>
 const props = defineProps({ schema: { type: Object, required: true } })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .custom-button {
   border: none;
   cursor: pointer;

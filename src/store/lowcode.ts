@@ -1,39 +1,10 @@
-import { markRaw } from 'vue'
 import { defineStore } from 'pinia'
-// 导入内置组件
-import { ButtonIndex, ButtonStyle, ButtonContent } from '@/lowcode-components/button/index'
+import componentSchemas from '@/config/component-schema/index'
 
 export const useLowcodeStore = defineStore('lowcode', {
   state: () => ({
     // 所有组件的Schema配置（统一格式）
-    componentSchemas: {
-      button: {
-        name: 'button',
-        label: '按钮',
-        index: {
-          component: markRaw(ButtonIndex),
-          props: {}, // 组件基础props
-        },
-        style: {
-          component: markRaw(ButtonStyle),
-          props: {
-            // 默认样式配置
-            backgroundColor: '#409eff',
-            color: '#fff',
-            fontSize: '12px',
-            padding: '8px 16px',
-            borderRadius: 4,
-          },
-        },
-        content: {
-          component: markRaw(ButtonContent),
-          props: {
-            // 默认内容配置
-            text: '默认按钮',
-          },
-        },
-      },
-    },
+    componentSchemas,
     // 画布布局（grid-layout-plus格式）
     gridLayout: [],
     // 画布组件的具体数据（key: 组件ID, value: 配置）
