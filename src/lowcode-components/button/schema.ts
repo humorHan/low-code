@@ -1,5 +1,7 @@
 import { markRaw } from 'vue'
-import { ButtonIndex, ButtonStyle, ButtonContent } from '@/lowcode-components/button/index'
+import ButtonIndex from '@/lowcode-components/button/index.vue'
+import ButtonStyle from '@/lowcode-components/button/style.vue'
+import ButtonContent from '@/lowcode-components/button/content.vue'
 
 export default {
   name: 'button',

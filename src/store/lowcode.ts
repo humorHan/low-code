@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import componentSchemas from '@/config/component-schema/index'
+import componentSchemas from '@/lowcode-schema/index'
 
 export const useLowcodeStore = defineStore('lowcode', {
   state: () => ({
