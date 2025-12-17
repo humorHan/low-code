@@ -1,5 +1,5 @@
 <template>
-  <div class="editor-center">
+  <div class="canvas-container">
     <div class="grid-container" @dragover.prevent="handleCanvasDragOver" @drop="handleCanvasDrop">
       <GridLayout
         v-model:layout="gridLayout"
@@ -98,7 +98,7 @@ const deleteComponent = (e) => {
 </script>
 
 <style lang="scss" scoped>
-.editor-center {
+.canvas-container {
   flex: 1;
   background: #f9f9f9;
   border-radius: 4px;
@@ -128,6 +128,7 @@ const deleteComponent = (e) => {
     display: none;
     position: absolute;
     font-size: 12px;
+    line-height: 12px;
     right: 0;
     top: 0;
     height: 14px;
