@@ -1,0 +1,24 @@
+/* 阿里字体修复版 - 适配Mac系统 */
+@font-face {
+  font-family: 'ali-regular';
+  font-weight: 400;
+  font-style: normal; /* 补全：阿里字体默认无斜体，显式声明避免匹配失败 */
+  src:
+    url('./2.woff2') format('woff2'),
+    url('./1.woff') format('woff');
+  font-variation-settings: normal;
+  font-display: fallback; /* 替换swap：Mac下更稳定，避免字体切换闪烁 */
+  unicode-range: U+4E00-9FFF, U+0020-007E; /* 限定字符范围，提升渲染效率 */
+}
+
+/* 核心：强化样式优先级 + Mac渲染优化 */
+.webfont {
+  font-family: 'ali-regular', sans-serif !important; /* !important 强制覆盖所有样式 */
+  font-weight: 400 !important; /* 必须和@font-face完全匹配 */
+  font-style: normal !important;
+  font-variation-settings: normal !important;
+  /* Mac专属：开启字体抗锯齿，让自定义字体显示更清晰 */
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  font-size: 16px !important; /* 避免字号继承导致的视觉差异 */
+}

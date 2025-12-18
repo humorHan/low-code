@@ -12,7 +12,7 @@
           @dragstart="handleDragStart"
           @dragend="handleDragEnd"
         >
-          {{ componentSchemas[componentName].label }}
+          {{ componentSchemas[componentName].title }}
         </div>
       </div>
     </div>
@@ -46,7 +46,7 @@ const handleDragEnd = (e) => {
 
 <style scoped>
 .editor-left {
-  width: 200px;
+  width: 220px;
   background: #f5f5f5;
   padding: 10px;
 
@@ -60,6 +60,9 @@ const handleDragEnd = (e) => {
 }
 
 .component-item {
+  font-size: 12px;
+  font-weight: bold;
+  color: #555;
   padding: 8px;
   background: #fff;
   border: 1px solid #e6e6e6;

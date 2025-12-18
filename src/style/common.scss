@@ -1,4 +1,5 @@
-@import 'normalize.css';
+@use 'normalize.css' as *;
+// @use './font/index.scss' as *;
 
 *,
 *::before,

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import componentSchemas from '@/lowcode-schema/index'
+import { componentSchemas, componentList } from '@/lowcode-schema/index'
 
 export const useLowcodeStore = defineStore('lowcode', {
   state: () => ({
@@ -12,7 +12,7 @@ export const useLowcodeStore = defineStore('lowcode', {
     // 当前选中的组件ID
     activeComponentId: null,
     // 左侧组件列表
-    componentList: ['button'],
+    componentList,
   }),
   actions: {
     // 从画布删除组件
